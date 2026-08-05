@@ -39,7 +39,6 @@ Teachers often notice a struggling student too late. This app pulls a student's 
 ### Login Page
 ![Login Screenshot](screenshots/login.png)
 
-> *Add your screenshots to a `screenshots/` folder in the repo and update the paths above if needed.*
 
 ## ⚙️ How It Works
 
