@@ -52,6 +52,10 @@ Teachers often notice a struggling student too late. This app pulls a student's 
    - Returns a risk level (Low / Medium / High) with confidence scores
 4. The prediction is saved to the database and shown on both the individual result page and the class-wide dashboard
 
+## 🔗 Live Demo
+   [https://student-risk-predictor-ojze.onrender.com](https://student-risk-predictor-ojze.onrender.com)
+   > Note: hosted on Render's free tier — the first request after inactivity may take up to 50 seconds to wake up the server.
+
 ## 🚀 Getting Started
 
 ### Prerequisites
