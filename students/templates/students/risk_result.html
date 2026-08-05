@@ -1,0 +1,17 @@
+{% extends 'students/base.html' %}
+{% block title %}Risk Result - {{ student.name }}{% endblock %}
+{% block content %}
+<div class="card shadow-sm p-4" style="max-width: 500px;">
+    <h2>{{ student.name }} <small class="text-muted">({{ student.roll_no }})</small></h2>
+    <p class="fs-5">
+        Risk Level:
+        <span class="badge badge-{{ risk_level|cut:' Risk' }} fs-6">{{ risk_level }}</span>
+    </p>
+    <table class="table table-sm mt-3">
+        {% for label, prob in probabilities.items %}
+        <tr><td>{{ label }}</td><td>{{ prob|floatformat:2 }}</td></tr>
+        {% endfor %}
+    </table>
+    <a class="btn btn-outline-secondary mt-2" href="{% url 'student_list' %}">&larr; Back to Student List</a>
+</div>
+{% endblock %}

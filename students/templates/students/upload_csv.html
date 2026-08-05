@@ -1,0 +1,17 @@
+{% extends 'students/base.html' %}
+{% block title %}Upload Scores CSV{% endblock %}
+{% block content %}
+<h1 class="mb-4">Bulk Upload Assessment Scores</h1>
+<div class="card shadow-sm p-4" style="max-width: 500px;">
+    <p class="text-muted small">
+        CSV columns required: <code>roll_no, semester, subject, exam_type, marks_obtained, max_marks, date</code><br>
+        Example row: <code>s001,1,Maths,internals,85,100,2025-08-01</code>
+    </p>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary">Upload</button>
+        <a href="{% url 'student_list' %}" class="btn btn-outline-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

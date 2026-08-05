@@ -1,0 +1,33 @@
+{% extends 'students/base.html' %}
+{% block title %}Class Risk Dashboard{% endblock %}
+{% block content %}
+<h1 class="mb-4">Class Risk Dashboard</h1>
+<div class="card shadow-sm">
+    <table class="table table-hover mb-0">
+        <thead class="table-dark">
+            <tr>
+                <th>Name</th>
+                <th>Roll No</th>
+                <th>Class</th>
+                <th>Risk Level</th>
+                <th>Confidence</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for r in results %}
+            <tr>
+                <td>{{ r.student.name }}</td>
+                <td>{{ r.student.roll_no }}</td>
+                <td>{{ r.student.student_class }}</td>
+                <td><span class="badge badge-{{ r.risk_level|cut:' Risk' }}">{{ r.risk_level }}</span></td>
+                <td>
+                    {% for label, prob in r.probabilities.items %}
+                        {{ label }}: {{ prob|floatformat:2 }}{% if not forloop.last %} · {% endif %}
+                    {% endfor %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
